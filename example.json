@@ -1,0 +1,6 @@
+{
+  "fx": 1.6042, "buyer_shipping": 4.9, "last_mile": 0, "discount_pct": 20,
+  "skus": [
+    {"sku":"demo","prices":[6,5],"grams":211,"cm":[14,10,5],"source":"演示数据，不能用于发布","commission":16.2}
+  ]
+}
