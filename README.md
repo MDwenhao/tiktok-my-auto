@@ -12,6 +12,24 @@ gh repo clone MDwenhao/tiktok-my-auto "$HOME/.codex/skills/tiktok-my-auto"
 
 在新的 Codex 会话中调用 `$tiktok-my-auto`，附上 1688 商品链接和折扣要求。多店时说明目标店铺。Windows 也可把仓库放在用户目录下的 .codex/skills/tiktok-my-auto。
 
+### 安装配套技能（Windows）
+
+将仓库放入 Codex 技能目录后，从仓库根目录运行以下 PowerShell 命令。已有同名技能时会保留，请比较版本后再决定是否更新。
+
+```powershell
+$skills = Join-Path $env:USERPROFILE '.codex/skills'
+Get-ChildItem -LiteralPath './dependencies' -Directory | ForEach-Object {
+    $target = Join-Path $skills $_.Name
+    if (Test-Path -LiteralPath $target) {
+        Write-Output "已存在，保留：$target"
+    } else {
+        Copy-Item -LiteralPath $_.FullName -Destination $target -Recurse
+    }
+}
+```
+
+四个配套技能应与 `tiktok-my-auto` 同级。使用自定义技能目录时，将命令中的 `$skills` 改为实际目录。安装完成后在新的 Codex 会话中调用主技能。
+
 ## 直接使用
 
 - 只算价「这个链接按八折分规格算价，缺包装资料就列出来，不改店铺。」
@@ -30,7 +48,7 @@ python3 scripts/batch.py < example.json
 
 ## 联网依赖
 
-完整工作流需要单独安装妙手运营技能包（miaoshou-ops、采集箱管理、认领、类目推荐、TikTok 编辑与发布）和 playbook-seven 的 sop-ecom-toolkit。须另行连接本人授权的妙手 MCP 或可操作的已登录网页，图片处理也需要对应工具。仓库不含第三方技能包、店铺身份、登录凭证或商品数据。请勿提交密钥。
+仓库的 [dependencies](dependencies/) 包含妙手运营、TikTok 编辑、TikTok 发布和 playbook-seven 的 `sop-ecom-toolkit`。妙手技能来自运营 Skill 包 v1.0，`sop-ecom-toolkit` 来自 playbook-seven 提交 `cec98a9`，保留原许可证。店铺操作仍需连接本人授权的妙手 MCP，或使用已登录的妙手网页。图片处理需要对应工具。请在自己的客户端配置密钥。
 
 近 30 天竞品商品卡占比、自然搜索订单和视频底部搜索词尚未接入自动采集。
 
